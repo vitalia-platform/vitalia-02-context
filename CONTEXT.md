@@ -8,9 +8,9 @@
 
 **Nome:** Agent Server Workspace (Vitalia)
 **Objetivo:** Migrar e orquestrar o Vitalia Agent Kit em um ambiente local distribuído (Notebook MX450 + Servidor GTX 1060) usando AutoGen, OpenHands e FastAPI.
-**Status:** 🏗️ Setup Inicial — Estrutura de diretórios validada, plano mestre definido.
+**Status:** 🏃 Em Andamento — Fase 1 (Workspace) e Fase 2 (Servidor) concluídas.
 **Branch:** `main`
-**Última atualização:** 2026-05-15
+**Última atualização:** 2026-05-15T17:50:00-04:00
 
 ---
 
@@ -28,26 +28,29 @@
 - [x] Estrutura de diretórios e submódulos configurados (`kit/`, `.agent/session/`)
 - [x] `ARCHITECTURE_PLAN.md` — Topologia e fluxo completos definidos
 - [x] Symlinks do kit validados (agents, rules, skills, workflows, templates)
-- [x] Contexto inicial de sessão criado
+- [x] Regra always-on `context-datetime-stamp` e utilitário `datetime_utils.py`
+- [x] Fase 1: Scaffold do Workspace, pyproject.toml (Python 3.12), config YAMLs, Dockerfile.app
+- [x] Fase 2: Inference Gateway no Servidor (FastAPI, TokenBouncer, SemanticFirewall, HashLock)
 
 ---
 
 ## 🎯 Próximo Passo (P0)
 
-**Construção da Infraestrutura Base (AutoGen + FastAPI)**
-- Converter agentes do `vitalia-agent-kit` para padrão AutoGen/Python
-- Implementar webhook FastAPI no Servidor (Zero-Trust, Token Bouncer, Auth Shield)
-- Configurar compressão de contexto (`TransformMessages` / `MessageHistoryLimiter`)
-- Integrar pgvector no Notebook para RAG local
+**Construção da Infraestrutura Core (Notebook) — Fase 3**
+- Implementar `vitalia/agents/loader.py` para parsear personas Markdown do kit
+- Implementar classe base `VitaliaAgent` conectada aos middlewares locais
+- Configurar RAG via pgvector (`embedder.py`, `store.py`, `indexer.py`)
+- Configurar compressão de contexto (`TransformMessages` e summarizer `0.5b`)
+- Implementar Smart Router semântico e `domain_enforcer.py`
 
 ---
 
 ## 📌 Backlog
 
-- P1: Implementar Watchdog Bidirecional (Sandbox ↔ Local)
-- P1: Smart Routing semântico via `nomic-embed-text`
-- P2: Dossiê de Conflito Git com resolução semântica
-- P2: HITL Gatekeeper para tools críticas
+- P1: Converter personas (Dev, Meta, Science com HITL) para AutoGen — Fase 4
+- P1: Interface Web FastAPI + React/Vite com WebSocket — Fase 5
+- P2: Watchdog Bidirecional (Sandbox ↔ Local) — Fase 6
+- P2: HITL Gatekeeper para tools críticas — Fase 6
 
 ---
 
